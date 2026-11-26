@@ -1,11 +1,56 @@
-import express from "express";
-const app = express();
-const port = 3000;
+import express, {
+  type Application,
+  type Request,
+  type Response,
+} from "express";
+import { Pool } from "pg";
+const app: Application = express();
+const port = 5000;
 
-app.get("/", (req, res) => {
-  res.send("Hello World!");
+app.use(express.json());
+app.use(express.text());
+app.use(express.urlencoded({ extended: true }));
+
+const pool = new Pool({
+  connectionString:
+    "postgresql://neondb_owner:npg_nfgh4sY6mFcM@ep-flat-lake-bez65i4q-pooler.c-9.us-east-2.aws.neon.tech/neondb?sslmode=false&channel_binding=require",
+});
+// console.log(pool)
+const initDB = async () => {
+  try {
+    await pool.query(`
+      CREATE TABLE users(
+      id SERIAL PRIMARY KEY,
+      nmae VARCHAR(255),
+      email VARCHAR(255) NOT NULL,
+      password VARCHAR(255) NOT NULL,
+      age INT,
+      is_Active BOOLEAN DEFAULT true,
+      created_at TIMESTAMP DEFAULT NOW(),
+      updated_at TIMESTAMP DEFAULT NOW()
+      );
+      `);
+    console.log("Database connected!!");
+  } catch (error) {
+    console.log(error);
+  }
+};
+initDB();
+
+app.get("/", (req: Request, res: Response) => {
+  //   console.log(req);
+  //   res.send("This is root route");
+  res.status(200).json({
+    success: true,
+    message: "This is root route",
+    author: "PH",
+  });
 });
 
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
 });
+
+// # Postgres — your database connection
+// DATABASE_URL="postgresql://neondb_owner:npg_nfgh4sY6mFcM@ep-flat-lake-bez65i4q.c-9.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
+// DATABASE_URL_POOLED="postgresql://neondb_owner:npg_nfgh4sY6mFcM@ep-flat-lake-bez65i4q-pooler.c-9.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require"
