@@ -14,6 +14,9 @@ app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
 
+//createUser
+app.use("/api/v1/users", userRoute);
+
 app.get("/", (req: Request, res: Response) => {
   //   console.log(req);
   //   res.send("This is root route");
@@ -23,12 +26,6 @@ app.get("/", (req: Request, res: Response) => {
     author: "PH",
   });
 });
-
-//createUser 
-app.use("/api/v1/users", userRoute)
-
-
-
 
 // put a single users
 

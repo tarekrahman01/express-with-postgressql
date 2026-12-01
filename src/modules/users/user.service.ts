@@ -33,7 +33,7 @@ const getSingleUserFromDB = async (id: string) => {
   return result;
 };
 
-const updateUserFromDB = async (payload: any, id: string) => {
+const updateUserFromDB = async (payload: PUser, id: string) => {
   const { name, password, age, is_Active } = payload;
 
   const result = await pool.query(
