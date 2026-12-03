@@ -8,6 +8,8 @@ import express, {
 import { userRoute } from "./modules/users/user.route";
 import { profileRoute } from "./modules/profile/profile.route";
 import { authRoute } from "./modules/auth/auth.route";
+import logger from "./middleware/logger";
+import auth from "./middleware/auth";
 const app: Application = express();
 // const port = 5000;
 
@@ -15,10 +17,7 @@ app.use(express.json());
 app.use(express.text());
 app.use(express.urlencoded({ extended: true }));
 
-app.use((req, res, next) => {
-  console.log("Time:", Date.now());
-  next();
-});
+app.use(logger)
 
 //createUser
 app.use("/api/v1/users", userRoute);
